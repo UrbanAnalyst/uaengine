@@ -250,6 +250,22 @@ extract_osm_keys <- function (path) {
     }
 }
 
+#' Tag expressions for 'osmium tags-filter' to extract data used in parking
+#' analyses, matching those of \pkg{m4ra}.
+#' @noRd
+ua_parking_osm_tags <- function () {
+
+    c (
+        "nwr/parking",
+        "nwr/amenity=parking",
+        "nwr/building=garage",
+        "nwr/building=garages",
+        "nwr/parking:lane:left",
+        "nwr/parking:lane:right",
+        "nwr/parking:lane:both"
+    )
+}
+
 #' Modified version of \pkg{m4ra} functions to extract OSM data used for parking
 #' analyses.
 #'
@@ -261,21 +277,7 @@ extract_osm_keys <- function (path) {
 #' @noRd
 ua_m4ra_parking_extraction <- function (path) {
 
-    tags <- c (
-        "nwr/parking",
-        "nwr/amentiy=parking",
-        "nwr/building=garage",
-        "nwr/building=garages",
-        "nwr/parking:lane:left",
-        "nwr/parking:lane:right",
-        "nwr/parking:lane:both",
-        "nwr/amentiy=parking",
-        "nwr/building=garage",
-        "nwr/building=garages",
-        "nwr/parking:lane:left",
-        "nwr/parking:lane:right",
-        "nwr/parking:lane:both"
-    )
+    tags <- ua_parking_osm_tags ()
 
     path_dir <- fs::path_dir (path)
     f <- fs::path_file (path)
