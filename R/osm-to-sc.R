@@ -58,8 +58,20 @@ get_pbf_bbox <- function (path, city) {
     f <- fs::dir_ls (path, regexp = paste0 (city, ".*\\.osm\\.pbf$"))
     cmd <- paste0 ("osmium fileinfo -e ", f)
     out <- withr::with_dir (path, system (cmd, intern = TRUE))
+
+    return (parse_osmium_bbox (out))
+}
+
+#' Get the bounding box from the output of "osmium fileinfo -e".
+#'
+#' @param out Character vector of output lines.
+#' @return Numeric vector of (xmin, ymin, xmax, ymax). Coordinates may be
+#' negative, and whole numbers have no decimal point.
+#' @noRd
+parse_osmium_bbox <- function (out) {
+
     bb <- grep ("Bounding\\sbox\\:", out, value = TRUE)
-    bb <- regmatches (bb, gregexpr ("[0-9]+\\.[0-9]+", bb)) [[1]]
+    bb <- regmatches (bb, gregexpr ("-?[0-9]+(\\.[0-9]+)?", bb)) [[1]]
 
     return (as.numeric (bb))
 }
